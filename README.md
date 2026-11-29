@@ -164,4 +164,9 @@ Wrock's jar:
 
 ## License
 
-Wrock Client: all rights reserved (see `fabric.mod.json`).
+Wrock Client is open source under the [MIT License](LICENSE): use it, change it, share it, as long
+as the copyright notice stays. The bundled Inter font keeps its own license (SIL OFL 1.1), and the
+companion-pack mods keep theirs (see Credits).
+
+Contributions are welcome: open an issue or a pull request at
+https://github.com/lukerssxx/wrock-client.

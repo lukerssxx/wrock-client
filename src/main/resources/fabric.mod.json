@@ -7,7 +7,7 @@
   "authors": [
     "Wrock"
   ],
-  "license": "All-Rights-Reserved",
+  "license": "MIT",
   "icon": "assets/wrock/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -39,5 +39,9 @@
     "reeses-sodium-options": "*",
     "cloth-config": "*",
     "modernfix": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/lukerssxx/wrock-client",
+    "issues": "https://github.com/lukerssxx/wrock-client/issues"
   }
 }
