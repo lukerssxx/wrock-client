@@ -4,6 +4,8 @@ A Fabric utility client for **Minecraft 1.21.11**, made for showcasing on **priv
 servers you own**. It has a modern ClickGUI and HUD, ESP-style render modules, an off-thread chunk
 scanner (LightESP, BaseFinder, Search) and a performance toolkit, plus a companion modpack.
 
+**Website: https://wrock-client.pages.dev** · **Download: [Releases](https://github.com/lukerssxx/wrock-client/releases)**
+
 ![Main menu](docs/previews/s3-main-menu.png)
 
 | | |
@@ -23,7 +25,7 @@ worlds and servers you own.
 
 **Requirements:** Minecraft 1.21.11, Fabric Loader 0.20.1+, Fabric API, Java 21.
 
-- **Jar only:** put `wrock-client-1.0.jar` and Fabric API in your `mods` folder.
+- **Jar only:** download `wrock-client-1.0.jar` from [Releases](https://github.com/lukerssxx/wrock-client/releases) and put it with Fabric API in your `mods` folder.
 - **Full pack:** import `wrock-pack.mrpack` into the Modrinth App, Prism Launcher or ATLauncher.
   It adds Wrock plus Sodium, Lithium, Iris, FerriteCore, Entity Culling, ImmediatelyFast, Dynamic
   FPS, Mod Menu and more (optional mods can be unticked). See [docs/MODPACK.md](docs/MODPACK.md).
@@ -130,6 +132,7 @@ the test procedure: [docs/TESTING.md](docs/TESTING.md).
 | [docs/COMMANDS.md](docs/COMMANDS.md) | All `.` commands. |
 | [docs/TESTING.md](docs/TESTING.md) | Unit tests, manual test script, compatibility matrix, performance. |
 | [docs/MODPACK.md](docs/MODPACK.md) | Building and verifying the companion modpack. |
+| [website/README.md](website/README.md) | Editing and deploying the website. |
 
 ## Credits
 
