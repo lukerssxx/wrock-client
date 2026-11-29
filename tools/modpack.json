@@ -1,0 +1,28 @@
+{
+  "name": "Wrock Pack",
+  "version": "1.0.0",
+  "summary": "Wrock Client with a performance-focused companion modpack.",
+  "minecraft": "1.21.11",
+  "loader": "fabric",
+  "loader_version": "0.20.1",
+  "mods": [
+    {"slug": "fabric-api", "required": true, "why": "Required by Wrock Client"},
+    {"slug": "sodium", "required": true, "why": "Rendering engine, big FPS gains"},
+    {"slug": "lithium", "required": true, "why": "Game logic and tick optimizations"},
+    {"slug": "iris", "required": false, "why": "Shader packs (works with Sodium)"},
+    {"slug": "indium", "required": false, "why": "Only for old Sodium; Sodium 0.6+ implements the Fabric Rendering API itself"},
+    {"slug": "ferrite-core", "required": true, "why": "Lower memory use"},
+    {"slug": "entityculling", "required": true, "why": "Skips rendering hidden entities"},
+    {"slug": "immediatelyfast", "required": true, "why": "Faster immediate-mode rendering (HUD, text)"},
+    {"slug": "dynamic-fps", "required": true, "why": "Lowers FPS when the window is unfocused"},
+    {"slug": "krypton", "required": false, "why": "Network stack optimizations"},
+    {"slug": "modernfix", "required": false, "why": "Startup and memory fixes"},
+    {"slug": "moreculling", "required": false, "why": "Extra block culling"},
+    {"slug": "sodium-extra", "required": false, "why": "Extra video options for Sodium"},
+    {"slug": "reeses-sodium-options", "required": false, "why": "Better Sodium options screen"},
+    {"slug": "modmenu", "required": true, "why": "Mod list and config screens"},
+    {"slug": "cloth-config", "required": false, "why": "Config library used by other mods"},
+    {"slug": "xaeros-minimap", "required": false, "why": "Optional: full minimap"},
+    {"slug": "xaeros-world-map", "required": false, "why": "Optional: full-screen world map"}
+  ]
+}

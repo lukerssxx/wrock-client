@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "wrock",
+  "version": "${version}",
+  "name": "Wrock Client",
+  "description": "Utility client for private worlds and servers you own. Cheat modules are locked outside singleplayer, LAN-host worlds and whitelisted servers.",
+  "authors": [
+    "Wrock"
+  ],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/wrock/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "wrock.core.WrockClient"
+    ]
+  },
+  "mixins": [
+    "wrock.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "sodium": "*",
+    "lithium": "*",
+    "iris": "*",
+    "ferritecore": "*",
+    "entityculling": "*",
+    "immediatelyfast": "*",
+    "dynamic_fps": "*",
+    "krypton": "*",
+    "moreculling": "*",
+    "modmenu": "*",
+    "sodium-extra": "*",
+    "reeses-sodium-options": "*",
+    "cloth-config": "*",
+    "modernfix": "*"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "versions": [
+    {
+      "version": "1.0 · Performance",
+      "entries": [
+        "+ Performance module: Quality, Balanced and Max FPS presets",
+        "+ Profiler (.profiler): time per module hook, total per frame",
+        "+ Companion modpack (.mrpack) resolved from Modrinth",
+        "+ Tested with Sodium and Iris shaders",
+        "* Search is about 50x cheaper on common blocks",
+        "* Module list flows around the minimap and potions"
+      ]
+    },
+    {
+      "version": "1.0 · Render",
+      "entries": [
+        "+ ESP (box, filled, 2D, glow), Tracers, Nametags, Chams",
+        "+ Skeleton, HealthBars, damage numbers",
+        "+ StorageESP, BlockESP, Search, LightESP, BaseFinder (.bases)",
+        "+ Xray, Fullbright, Freecam, Zoom, NoRender",
+        "+ HoleESP, WaypointESP, Trajectories, Breadcrumbs, ChunkTrail",
+        "+ Client-side TimeChanger and WeatherChanger",
+        "+ Off-thread chunk scanner, one draw call per overlay layer"
+      ]
+    },
+    {
+      "version": "1.0 · Interface",
+      "entries": [
+        "+ ClickGUI: draggable panels, fuzzy search, theme editor",
+        "+ Color picker, sliders, dropdowns, key capture",
+        "+ HUD editor with 13 elements, snapping and per-element settings",
+        "+ Inter TTF font with Unicode fallback",
+        "+ This main menu and the companion mods screen"
+      ]
+    },
+    {
+      "version": "1.0 · Core",
+      "entries": [
+        "+ Event bus, module and setting system",
+        "+ Safety gate: cheats only in your own worlds and servers",
+        "+ Profiles with autosave, migrations, import/export",
+        "+ . commands with tab completion",
+        "+ Friends, waypoints, macros, toast notifications"
+      ]
+    }
+  ]
+}

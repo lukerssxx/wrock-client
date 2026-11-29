@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "wrock.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "ChunkSectionsToRenderMixin",
+    "ClientPacketListenerMixin",
+    "CommandSuggestionsMixin",
+    "ConnectionInvoker",
+    "ConnectionMixin",
+    "EntityGlowMixin",
+    "EntityTurnMixin",
+    "GameRendererMixin",
+    "KeyboardHandlerMixin",
+    "KeyboardInputMixin",
+    "LevelChunkMixin",
+    "LevelRendererMixin",
+    "LevelTimeWeatherMixin",
+    "LightTextureMixin",
+    "LivingEntityRendererMixin",
+    "LocalPlayerAccessor",
+    "LocalPlayerMixin",
+    "MinecraftInvoker",
+    "MinecraftMixin",
+    "ModelBlockRendererMixin",
+    "MouseHandlerMixin",
+    "MultiPlayerGameModeMixin",
+    "ScreenEffectRendererMixin",
+    "SectionCompilerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
