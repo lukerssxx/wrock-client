@@ -1,10 +1,19 @@
-# Push a tag like v1.0.0 and GitHub builds the mod, runs the tests, resolves the companion
-# modpack from Modrinth, and publishes a Release with the jar and the .mrpack attached.
+# Publishes a GitHub Release with the jar and the .mrpack attached. Two ways to start it:
+#   - Actions tab -> Release -> Run workflow, and enter the version (e.g. v1.0.0); the tag is
+#     created on the current main commit
+#   - push a tag like v1.0.0
+# Either way GitHub builds the mod, runs the tests and resolves the companion modpack first.
 name: Release
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish, like v1.0.0"
+        required: true
+        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -31,8 +40,15 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
+          tag="${INPUT_VERSION:-$GITHUB_REF_NAME}"
+          if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must look like v1.0.0 (got '$tag')"
+            exit 1
+          fi
           jar=$(ls build/libs/*.jar | grep -v -- '-sources.jar' | head -1)
-          gh release create "$GITHUB_REF_NAME" "$jar" build/modpack/wrock-pack.mrpack \
-            --title "Wrock Client ${GITHUB_REF_NAME#v}" \
+          gh release create "$tag" "$jar" build/modpack/wrock-pack.mrpack \
+            --target "$GITHUB_SHA" \
+            --title "Wrock Client ${tag#v}" \
             --notes-file .github/RELEASE_NOTES.md
