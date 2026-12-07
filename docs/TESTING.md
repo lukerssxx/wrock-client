@@ -7,7 +7,7 @@
 ./gradlew test       # tests only
 ```
 
-209 tests. Only the module-construction test
+229 tests. Only the module-construction test
 boots the game registries; the rest need no Minecraft runtime. They cover the logic behind the
 client:
 
@@ -89,6 +89,25 @@ Previews of each are in `docs/previews/s4-*.png`.
 | Module | Setup | Expect |
 |---|---|---|
 | Sprint | Hold W | Sprints without the sprint key; no FOV pulsing against a wall; works with vanilla Toggle Sprint on. |
+
+### Player, world and misc (1.1)
+
+Switch to survival (`/gamemode survival`) for these.
+
+| Module | Setup | Expect |
+|---|---|---|
+| AutoTool | shovel, pickaxe and axe in the hotbar; mine stone | Switches to the pickaxe before the first hit; back to your slot when you let go |
+| BlockSelection / BreakIndicators | look at stairs; mine obsidian | Outline follows the stair shape; a green-to-red fill rises up the block as it breaks |
+| AutoEat | `/effect give @s hunger 30 255`, food in the hotbar | Eats when hunger drops to the threshold; skips rotten flesh |
+| AutoReplenish | 3 torches in the hotbar, 64 in the inventory | The hotbar stack is topped up to 64 |
+| DeathWaypoint + AutoRespawn | `/kill @s` | Chat shows the death coordinates, `.wp list` has "Death", you respawn without clicking |
+| AntiAFK | `.set AntiAFK Interval 5`, stand still | Every 5 s you jump, turn or swing |
+| AutoFish | stand by water with a rod, cast once | Reels in on each bite and recasts |
+| BetterChat | say the same line three times | One line with a timestamp and "(x3)" |
+| AutoReconnect | join a server, then get disconnected (stop the server or `/kick` yourself) | The disconnect screen counts down and reconnects |
+
+Results in the build environment: all of the above worked except AutoReconnect, which needs a
+real server and wasn't tested there.
 
 ### Performance
 

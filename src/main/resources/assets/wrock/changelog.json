@@ -1,6 +1,18 @@
 {
   "versions": [
     {
+      "version": "1.1 · Utility",
+      "entries": [
+        "+ AutoTool, AutoEat, AutoReplenish, AntiAFK",
+        "+ AutoRespawn and DeathWaypoint",
+        "+ AutoFish",
+        "+ AutoReconnect with a countdown button",
+        "+ BetterChat: timestamps and anti-spam",
+        "+ BlockSelection and BreakIndicators",
+        "+ New Player, World and Misc panels in the ClickGUI"
+      ]
+    },
+    {
       "version": "1.0 · Performance",
       "entries": [
         "+ Performance module: Quality, Balanced and Max FPS presets",

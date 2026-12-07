@@ -9,7 +9,7 @@ that supports the pack's Minecraft version and loader, then:
     and declared incompatibilities between mods in the pack;
   * writes build/modpack/modrinth.index.json (Modrinth pack format 1, with sha1/sha512 hashes
     and file sizes straight from Modrinth);
-  * writes build/modpack/wrock-pack.mrpack (the index, plus build/libs/wrock-client-1.0.jar
+  * writes build/modpack/wrock-pack.mrpack (the index, plus the built build/libs/wrock-client-*.jar
     under overrides/mods/ unless --no-wrock);
   * writes build/modpack/launcher_profile.json (a Minecraft Launcher profile entry for the
     Fabric version, with its own game directory);
@@ -196,14 +196,18 @@ def main():
         json.dump(index, fh, indent=2)
 
     mrpack = os.path.join(out, "wrock-pack.mrpack")
-    jar = os.path.join(ROOT, "build", "libs", "wrock-client-1.0.jar")
+    libs = os.path.join(ROOT, "build", "libs")
+    jars = sorted(f for f in (os.listdir(libs) if os.path.isdir(libs) else [])
+                  if f.startswith("wrock-client-") and f.endswith(".jar") and not f.endswith("-sources.jar"))
     with zipfile.ZipFile(mrpack, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("modrinth.index.json", json.dumps(index, indent=2))
         if not args.no_wrock:
-            if os.path.exists(jar):
-                z.write(jar, "overrides/mods/wrock-client-1.0.jar")
+            if len(jars) == 1:
+                z.write(os.path.join(libs, jars[0]), "overrides/mods/" + jars[0])
+            elif jars:
+                sys.exit("More than one Wrock jar in build/libs (%s); run ./gradlew clean build" % ", ".join(jars))
             else:
-                print("\nNote: %s not found (run ./gradlew build); pack built without Wrock's jar" % jar)
+                print("\nNote: no wrock-client jar in build/libs (run ./gradlew build); pack built without Wrock's jar")
 
     version_id = "fabric-loader-%s-%s" % (spec["loader_version"], spec["minecraft"])
     profile = {"profiles": {"wrock-client": {

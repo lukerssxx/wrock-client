@@ -57,4 +57,12 @@ class ClassificationTest {
         long[] tall = {wrock.scan.Pos.pack(0, -64, 0), wrock.scan.Pos.pack(0, 200, 0)};
         assertFalse(BlockMatchRenderer.outsideY(tall, 65, 8), "matches span the player's height");
     }
+
+    @Test
+    void breakProgressFraction() {
+        assertEquals(0.1f, BreakIndicators.fraction(0), 1e-6);
+        assertEquals(1.0f, BreakIndicators.fraction(9), 1e-6);
+        assertEquals(1.0f, BreakIndicators.fraction(12), 1e-6, "clamped");
+        assertEquals(0.0f, BreakIndicators.fraction(-1), 1e-6);
+    }
 }

@@ -6,7 +6,7 @@ Modrinth download, pinned by hash.
 ## Build the pack
 
 ```
-./gradlew build                      # builds build/libs/wrock-client-1.0.jar
+./gradlew build                      # builds build/libs/wrock-client-<version>.jar
 python3 tools/resolve_mods.py        # resolves mods, writes build/modpack/
 python3 tools/resolve_mods.py --verify   # also downloads every file and checks its sha512
 ```

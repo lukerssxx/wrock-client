@@ -25,7 +25,7 @@ worlds and servers you own.
 
 **Requirements:** Minecraft 1.21.11, Fabric Loader 0.20.1+, Fabric API, Java 21.
 
-- **Jar only:** download `wrock-client-1.0.jar` from [Releases](https://github.com/lukerssxx/wrock-client/releases) and put it with Fabric API in your `mods` folder.
+- **Jar only:** download `wrock-client-1.1.jar` from [Releases](https://github.com/lukerssxx/wrock-client/releases) and put it with Fabric API in your `mods` folder.
 - **Full pack:** import `wrock-pack.mrpack` into the Modrinth App, Prism Launcher or ATLauncher.
   It adds Wrock plus Sodium, Lithium, Iris, FerriteCore, Entity Culling, ImmediatelyFast, Dynamic
   FPS, Mod Menu and more (optional mods can be unticked). See [docs/MODPACK.md](docs/MODPACK.md).
@@ -79,12 +79,38 @@ python3 tools/resolve_mods.py [--verify]   # builds the modpack into build/modpa
 | NoRender | no | Hides hurt cam, fire and water overlays, pumpkin, boss bar, scoreboard and more. |
 | TimeChanger | no | Client-side time of day. |
 | WeatherChanger | no | Client-side clear, rain or thunder. |
+| BlockSelection | no | Colored outline and fill for the block you're looking at, following its real shape. |
+| BreakIndicators | no | Break progress on blocks being mined (yours and other players'), green to red. |
 
 ### Movement
 
 | Module | Cheat | What it does |
 |---|---|---|
 | Sprint | yes | Sprints whenever vanilla allows it. |
+
+### Player
+
+| Module | Cheat | What it does |
+|---|---|---|
+| AutoEat | yes | Eats from your hotbar when you get hungry; skips harmful food. |
+| AutoTool | yes | Switches to the best hotbar tool for the block you mine, then back. |
+| AutoReplenish | yes | Refills hotbar stacks from your inventory as you use them. |
+| AntiAFK | yes | Jumps, turns or swings now and then so you aren't marked idle. |
+| AutoRespawn | no | Respawns for you when you die (never in hardcore). |
+| DeathWaypoint | no | Saves a "Death" waypoint and posts your coordinates when you die. |
+
+### World
+
+| Module | Cheat | What it does |
+|---|---|---|
+| AutoFish | yes | Reels in when a fish bites and casts again. |
+
+### Misc
+
+| Module | Cheat | What it does |
+|---|---|---|
+| AutoReconnect | no | Reconnects to the server after a disconnect, with a countdown button. |
+| BetterChat | no | Timestamps, and anti-spam that folds repeated lines into one ("(x3)"). |
 
 ### Performance
 
@@ -113,7 +139,9 @@ the test procedure: [docs/TESTING.md](docs/TESTING.md).
 - **Combat modules** (spec Stage 5: KillAura, AimAssist, AutoCrystal and the rest, plus practice
   mode) are **not implemented**. Their groundwork (aim math, camera smoothing, explosion-damage
   math, with unit tests) is in `wrock.core.combat` but no module uses it.
-- **Stage 6 modules** (movement beyond Sprint, world, player and misc) are **not implemented**.
+- **Movement modules** beyond Sprint are **not implemented**. Version 1.1 added the first player,
+  world and misc modules (above); more may follow.
+- **AutoReconnect** has unit tests but wasn't tested against a live server.
 - **Xray** doesn't work with Sodium (it refuses to enable and says why).
 - **Chams** can't give friends a different color; **Skeleton** is an approximation of each pose.
 - The spec's two-pass **Kawase blur** isn't implemented; menus use Minecraft's built-in blur.

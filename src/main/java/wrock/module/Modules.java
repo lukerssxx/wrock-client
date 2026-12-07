@@ -45,8 +45,22 @@ public final class Modules {
             wrock.module.render.Freecam.class,
             wrock.module.render.TimeChanger.class,
             wrock.module.render.WeatherChanger.class,
+            wrock.module.render.BlockSelection.class,
+            wrock.module.render.BreakIndicators.class,
             // movement
             Sprint.class,
+            // player (DeathWaypoint before AutoRespawn: record the spot, then respawn)
+            wrock.module.player.DeathWaypoint.class,
+            wrock.module.player.AutoRespawn.class,
+            wrock.module.player.AutoEat.class,
+            wrock.module.player.AutoTool.class,
+            wrock.module.player.AutoReplenish.class,
+            wrock.module.player.AntiAFK.class,
+            // world
+            wrock.module.world.AutoFish.class,
+            // misc
+            wrock.module.misc.AutoReconnect.class,
+            wrock.module.misc.BetterChat.class,
             // performance
             wrock.module.perf.Performance.class
     );

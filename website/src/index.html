@@ -311,7 +311,7 @@ body { margin: 0; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow">Fabric client · Minecraft 1.21.11</span>
+        <span class="eyebrow">Fabric client · Minecraft 1.21.11 · New in 1.1: 11 utility modules</span>
         <h1 class="wordmark" aria-label="Wrock"><span>W</span><span>R</span><span>O</span><span>C</span><span>K</span></h1>
         <p class="hero-tag">A fast, good-looking utility client for <em>your own worlds and servers</em>. ESP, base finding, a polished HUD, and real performance tools.</p>
         <div class="hero-actions">
@@ -336,9 +336,9 @@ body { margin: 0; }
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><span class="num" data-count="30">30</span><span class="lbl">modules</span></div>
+      <div class="stat"><span class="num" data-count="41">41</span><span class="lbl">modules</span></div>
       <div class="stat"><span class="num" data-count="13">13</span><span class="lbl">HUD elements</span></div>
-      <div class="stat"><span class="num" data-count="209">209</span><span class="lbl">unit tests</span></div>
+      <div class="stat"><span class="num" data-count="229">229</span><span class="lbl">unit tests</span></div>
       <div class="stat"><span class="num">&lt;4%</span><span class="lbl">of frame time, 20 modules on</span></div>
     </div>
   </div>
@@ -413,7 +413,7 @@ body { margin: 0; }
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Modules</span>
-        <h2>Thirty modules, each with its own settings</h2>
+        <h2>Forty-one modules, each with its own settings</h2>
         <p class="lede">Every module has its own keybind, a toggle notification and a profiler entry. Ones marked <span style="color: var(--warn)">gated</span> only run where the safety gate allows.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter modules by category"></div>
@@ -445,7 +445,7 @@ body { margin: 0; }
         <h2>Up and running in three steps</h2>
       </div>
       <div class="steps reveal">
-        <div class="step"><h3>Download</h3><p>On the GitHub page, open <b>Releases</b> and get <code>wrock-client-1.0.jar</code>, or the full <code>wrock-pack.mrpack</code> for the Modrinth App or Prism Launcher.</p></div>
+        <div class="step"><h3>Download</h3><p>On the GitHub page, open <b>Releases</b> and get <code>wrock-client-1.1.jar</code>, or the full <code>wrock-pack.mrpack</code> for the Modrinth App or Prism Launcher.</p></div>
         <div class="step"><h3>Add it to Fabric</h3><p>Put the jar and Fabric API in your <code>mods</code> folder. You need Minecraft 1.21.11, Fabric Loader 0.20.1 or newer, and Java 21.</p></div>
         <div class="step"><h3>Open the GUI</h3><p>Join a singleplayer world and press <span class="key">Right Shift</span>. Or type <code>.help</code> in chat for every command.</p></div>
       </div>
@@ -470,7 +470,7 @@ body { margin: 0; }
 
 <footer>
   <div class="wrap">
-    <span>Wrock Client 1.0 · MIT License · Inter typeface under the SIL OFL</span>
+    <span>Wrock Client 1.1 · MIT License · Inter typeface under the SIL OFL</span>
     <span>Not affiliated with Mojang or Microsoft · <a href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">github.com/lukerssxx/wrock-client</a></span>
   </div>
 </footer>
@@ -537,6 +537,8 @@ body { margin: 0; }
     { src: 'img/shaders.jpg', t: 'With Iris shaders', d: 'Overlays keep working with a shader pack on.', alt: 'ESP and tracers rendering with the Complementary shader pack' },
     { src: 'img/trajectories.jpg', t: 'Trajectories', d: 'Where an arrow will land, drawn from your hand.', alt: 'A bow trajectory arc ending at a landing marker on a wall' },
     { src: 'img/holeesp.jpg', t: 'HoleESP', d: 'Blast-proof holes outlined from any angle.', alt: 'Green and yellow outlines over bedrock and obsidian holes' },
+    { src: 'img/break.jpg', t: 'BreakIndicators', d: 'A fill rises up the block as it breaks.', alt: 'An obsidian block half covered by a rising purple fill while being mined' },
+    { src: 'img/chat.jpg', t: 'BetterChat', d: 'Timestamps, and repeats folded into one line.', alt: 'Chat with timestamps and a repeated line shown once with (x3)' },
     { src: 'img/profiler.jpg', t: 'Profiler', d: 'Time per module hook and Wrock\'s share of each frame.', alt: 'The profiler screen listing module timings' },
   ];
   const tabs = document.getElementById('tabs');
@@ -607,7 +609,18 @@ body { margin: 0; }
     ['NoRender', 'Render', 0, 'Hides hurt cam, fire, boss bar and more.'],
     ['TimeChanger', 'Render', 0, 'Client-side time of day.'],
     ['WeatherChanger', 'Render', 0, 'Client-side clear, rain or thunder.'],
+    ['BlockSelection', 'Render', 0, 'Colored outline that follows the block\'s real shape.'],
+    ['BreakIndicators', 'Render', 0, 'Break progress on blocks being mined, green to red.'],
     ['Sprint', 'Movement', 1, 'Sprints whenever vanilla allows it.'],
+    ['AutoTool', 'Player', 1, 'Switches to the best hotbar tool for the block you mine.'],
+    ['AutoEat', 'Player', 1, 'Eats from your hotbar when you get hungry.'],
+    ['AutoReplenish', 'Player', 1, 'Refills hotbar stacks from your inventory.'],
+    ['AntiAFK', 'Player', 1, 'Moves now and then so you aren\'t marked idle.'],
+    ['AutoRespawn', 'Player', 0, 'Respawns for you (never in hardcore).'],
+    ['DeathWaypoint', 'Player', 0, 'Saves a waypoint where you died.'],
+    ['AutoFish', 'World', 1, 'Reels in on a bite and casts again.'],
+    ['AutoReconnect', 'Misc', 0, 'Reconnects after a disconnect, with a countdown.'],
+    ['BetterChat', 'Misc', 0, 'Timestamps and anti-spam for chat.'],
     ['Performance', 'Performance', 0, 'Quality, Balanced and Max FPS presets.'],
     ['ClickGUI', 'Client', 0, 'The module GUI on Right Shift.'],
     ['HUD', 'Client', 0, 'Watermark, module list, minimap, radar and more.'],
@@ -623,7 +636,7 @@ body { margin: 0; }
     grid.appendChild(el);
     return el;
   });
-  const cats = ['All', 'Render', 'Movement', 'Performance', 'Client'];
+  const cats = ['All', 'Render', 'Player', 'World', 'Misc', 'Movement', 'Performance', 'Client'];
   const filters = document.getElementById('filters');
   let current = 'All';
   cats.forEach((c) => {

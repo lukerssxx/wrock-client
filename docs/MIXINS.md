@@ -90,6 +90,18 @@ pass. `BEFORE_TRANSLUCENT` is a fallback: if the TRIPWIRE hook hasn't fired for 
 - `wrock:hud`: the last layer. Fires `Render2DEvent`; the HUD subscribes at the lowest priority,
   so its panels are drawn last.
 
+## Version 1.1: utility modules
+
+| Mixin | Target | Injection point | Why |
+|---|---|---|---|
+| `ChatComponentMixin` | `ChatComponent.addMessage(Component, MessageSignature, GuiMessageTag)` | `HEAD`, `@ModifyVariable` on the message | BetterChat timestamps and anti-spam. The one-argument overload delegates here. |
+| `ChatComponentAccessor` | `ChatComponent.allMessages`, `refreshTrimmedMessages()` | `@Accessor` / `@Invoker` | Anti-spam replaces the previous copy of a repeated line. |
+| `FishingHookAccessor` | `FishingHook.biting` | `@Accessor` | AutoFish reads the synced bite flag (the one vanilla uses for the bobber dip). |
+| `LevelRendererAccessor` | `LevelRenderer.destroyingBlocks` | `@Accessor` | BreakIndicators reads vanilla's break progress per breaking entity. |
+| `LevelRendererMixin` | `LevelRenderer.renderBlockOutline(BufferSource, PoseStack, boolean, LevelRenderState)` | `HEAD`, cancellable | BlockSelection can hide vanilla's outline. |
+
+AutoReconnect adds its button through Fabric API's `ScreenEvents.AFTER_INIT` (no mixin).
+
 ## Sodium / Iris
 
 Tested with Sodium 0.8.14 and Iris 1.10.8 (shaders off and on); results are in
