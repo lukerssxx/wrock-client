@@ -6,7 +6,7 @@ scanner (LightESP, BaseFinder, Search) and a performance toolkit, plus a compani
 
 **Website: https://wrock-client.pages.dev** · **Download: [Releases](https://github.com/lukerssxx/wrock-client/releases)**
 
-![Main menu](docs/previews/s3-main-menu.png)
+![Main menu](docs/previews/v12-main-menu.png)
 
 | | |
 |---|---|

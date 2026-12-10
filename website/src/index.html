@@ -267,6 +267,10 @@ section.band { padding-block: clamp(4rem, 9vw, 6.5rem); }
 
 /* closing call to action */
 .cta { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: clamp(2rem, 6vw, 3.5rem); display: grid; gap: 1.2rem; justify-items: start; overflow: hidden; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.dl-alt { color: var(--dim); font-size: .92rem; margin: .9rem 0 0; }
+.dl-alt a, .step a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.dl-alt a:hover, .step a:hover { text-decoration-color: currentColor; }
 .cta::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(139, 92, 246, .35), transparent); pointer-events: none; }
 .cta h2 { max-width: 20ch; }
 .cta p { color: var(--dim); max-width: 55ch; }
@@ -302,7 +306,7 @@ body { margin: 0; }
       <a class="hide-sm" href="#screens">Screens</a>
       <a class="hide-sm" href="#modules">Modules</a>
       <a class="hide-sm" href="#install">Install</a>
-      <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">Download</a>
+      <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-client-1.2.jar">Download</a>
     </nav>
   </div>
 </header>
@@ -315,13 +319,14 @@ body { margin: 0; }
         <h1 class="wordmark" aria-label="Wrock"><span>W</span><span>R</span><span>O</span><span>C</span><span>K</span></h1>
         <p class="hero-tag">A fast, good-looking utility client for <em>your own worlds and servers</em>. ESP, base finding, a polished HUD, and real performance tools.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            Download on GitHub
+          <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-client-1.2.jar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            Download 1.2
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn" href="#screens">See it in game</a>
         </div>
+        <p class="dl-alt">Or get the <a href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-pack.mrpack">full modpack (.mrpack)</a> · <a href="https://github.com/lukerssxx/wrock-client/releases/latest" target="_blank" rel="noopener">all releases</a></p>
         <div class="meta"><span><b>Fabric</b> 0.20.1</span><span><b>Java</b> 21</span><span><b>License</b> MIT</span><span><b>Works with</b> Sodium + Iris</span></div>
       </div>
       <div class="shot-stage">
@@ -445,7 +450,7 @@ body { margin: 0; }
         <h2>Up and running in three steps</h2>
       </div>
       <div class="steps reveal">
-        <div class="step"><h3>Download</h3><p>On the GitHub page, open <b>Releases</b> and get <code>wrock-client-1.2.jar</code>, or the full <code>wrock-pack.mrpack</code> for the Modrinth App or Prism Launcher.</p></div>
+        <div class="step"><h3>Download</h3><p>Get <a href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-client-1.2.jar"><code>wrock-client-1.2.jar</code></a>, or the full <a href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-pack.mrpack"><code>wrock-pack.mrpack</code></a> for the Modrinth App or Prism Launcher.</p></div>
         <div class="step"><h3>Add it to Fabric</h3><p>Put the jar and Fabric API in your <code>mods</code> folder. You need Minecraft 1.21.11, Fabric Loader 0.20.1 or newer, and Java 21.</p></div>
         <div class="step"><h3>Open the GUI</h3><p>Join a singleplayer world and press <span class="key">Right Shift</span>. Or type <code>.help</code> in chat for every command.</p></div>
       </div>
@@ -456,13 +461,18 @@ body { margin: 0; }
     <div class="wrap">
       <div class="cta reveal">
         <span class="eyebrow">Open source · MIT</span>
-        <h2>Get Wrock Client on GitHub</h2>
+        <h2>Get Wrock Client 1.2</h2>
         <p>The jar, the modpack, the source and the docs are all on GitHub. Read the code, open an issue, or send a pull request.</p>
-        <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          Download on GitHub
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://github.com/lukerssxx/wrock-client/releases/download/v1.2.0/wrock-client-1.2.jar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+            Download 1.2
+          </a>
+          <a class="btn" href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
       </div>
     </div>
   </section>
