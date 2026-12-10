@@ -191,14 +191,17 @@ def main():
 
     out = os.path.join(ROOT, "build", "modpack")
     os.makedirs(out, exist_ok=True)
+    libs = os.path.join(ROOT, "build", "libs")
+    jars = sorted(f for f in (os.listdir(libs) if os.path.isdir(libs) else [])
+                  if f.startswith("wrock-client-") and f.endswith(".jar") and not f.endswith("-sources.jar"))
+    if len(jars) == 1 and not args.no_wrock:
+        # The pack's version follows the Wrock jar it ships (wrock-client-1.2.jar -> 1.2).
+        spec["version"] = jars[0][len("wrock-client-"):-len(".jar")]
     index = build_index(spec, r)
     with open(os.path.join(out, "modrinth.index.json"), "w") as fh:
         json.dump(index, fh, indent=2)
 
     mrpack = os.path.join(out, "wrock-pack.mrpack")
-    libs = os.path.join(ROOT, "build", "libs")
-    jars = sorted(f for f in (os.listdir(libs) if os.path.isdir(libs) else [])
-                  if f.startswith("wrock-client-") and f.endswith(".jar") and not f.endswith("-sources.jar"))
     with zipfile.ZipFile(mrpack, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("modrinth.index.json", json.dumps(index, indent=2))
         if not args.no_wrock:
