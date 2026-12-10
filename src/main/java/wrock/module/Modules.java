@@ -49,6 +49,16 @@ public final class Modules {
             wrock.module.render.BreakIndicators.class,
             // movement
             Sprint.class,
+            wrock.module.movement.AutoWalk.class,
+            wrock.module.movement.Flight.class,
+            wrock.module.movement.Speed.class,
+            wrock.module.movement.NoFall.class,
+            wrock.module.movement.Step.class,
+            wrock.module.movement.Jesus.class,
+            wrock.module.movement.Spider.class,
+            wrock.module.movement.SafeWalk.class,
+            wrock.module.movement.Parkour.class,
+            wrock.module.movement.NoJumpDelay.class,
             // player (DeathWaypoint before AutoRespawn: record the spot, then respawn)
             wrock.module.player.DeathWaypoint.class,
             wrock.module.player.AutoRespawn.class,
@@ -56,13 +66,16 @@ public final class Modules {
             wrock.module.player.AutoTool.class,
             wrock.module.player.AutoReplenish.class,
             wrock.module.player.AntiAFK.class,
+            wrock.module.player.FastUse.class,
+            wrock.module.player.FastBreak.class,
             // world
             wrock.module.world.AutoFish.class,
             // misc
             wrock.module.misc.AutoReconnect.class,
             wrock.module.misc.BetterChat.class,
             // performance
-            wrock.module.perf.Performance.class
+            wrock.module.perf.Performance.class,
+            wrock.module.perf.EntityCap.class
     );
 
     private Modules() {

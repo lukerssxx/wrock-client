@@ -102,6 +102,21 @@ pass. `BEFORE_TRANSLUCENT` is a fallback: if the TRIPWIRE hook hasn't fired for 
 
 AutoReconnect adds its button through Fabric API's `ScreenEvents.AFTER_INIT` (no mixin).
 
+## Version 1.2: movement, player and performance
+
+| Mixin | Target | Injection point | Why |
+|---|---|---|---|
+| `MovePlayerPacketAccessor` | `ServerboundMovePlayerPacket.onGround` | `@Mutable @Accessor` | NoFall marks falling movement packets as on-ground. The server reads fall damage only from this flag. |
+| `MultiPlayerGameModeAccessor` | `MultiPlayerGameMode.destroyDelay` | `@Accessor` | FastBreak clears the 5-tick pause between blocks. |
+| `LivingEntityAccessor` | `LivingEntity.noJumpDelay` | `@Accessor` | NoJumpDelay clears the 10-tick wait between jumps. |
+| `PlayerMixin` | `Player.isStayingOnGroundSurface()` | `HEAD`, cancellable | SafeWalk: vanilla's sneak edge-stop without sneaking, local player only. |
+| `EntityRenderDispatcherMixin` | `EntityRenderDispatcher.shouldRender(Entity, Frustum, double, double, double)` | `RETURN`, cancellable | EntityCap skips entities past the per-section cap. |
+| `LevelRendererMixin` | `LevelRenderer.renderLevel(...)` | `HEAD` (existing hook) | Also resets EntityCap's per-frame counters. |
+
+Flight and Speed use the existing `MoveEvent` (`LocalPlayer.move`); Step uses a transient
+modifier on vanilla's `step_height` attribute; FastUse uses the existing `rightClickDelay`
+accessor in `MinecraftInvoker`. No new events.
+
 ## Sodium / Iris
 
 Tested with Sodium 0.8.14 and Iris 1.10.8 (shaders off and on); results are in

@@ -7,7 +7,7 @@
 ./gradlew test       # tests only
 ```
 
-229 tests. Only the module-construction test
+252 tests. Only the module-construction test
 boots the game registries; the rest need no Minecraft runtime. They cover the logic behind the
 client:
 
@@ -89,6 +89,29 @@ Previews of each are in `docs/previews/s4-*.png`.
 | Module | Setup | Expect |
 |---|---|---|
 | Sprint | Hold W | Sprints without the sprint key; no FOV pulsing against a wall; works with vanilla Toggle Sprint on. |
+
+### Movement, player and performance (1.2)
+
+Survival mode. Build a stone runway in the air (`/fill 38 100 -182 42 100 -122 stone`) for the
+movement checks; read positions off the Coordinates HUD.
+
+| Module | Setup | Expect |
+|---|---|---|
+| Flight | `/tp @s ~ 150 ~`, enable | Hovers with no keys; jump rises, sneak sinks, W flies forward; no kick |
+| NoFall | Enable, `/tp @s ~ ~40 ~` over land | Full health after landing (control: a 20-block drop without it hurts) |
+| Speed | Walk 3 s on the runway, off then on | About 1.6x the distance, no rubberbanding |
+| Step | A 1-block rise across the runway | Walks up without jumping (blocked without it) |
+| Spider | A 20-block wall across the runway | Walking into it climbs it |
+| SafeWalk | Walk off the runway's end | Stops at the edge without sneaking |
+| Parkour | A 3-block gap in the runway, sprint at it | Jumps at the edge and lands on the far side |
+| Jesus | `/tp` into deep water | Rises to the surface and walks across it; sneak dives |
+| AutoWalk | Enable on the runway | Walks forward with no keys; stops when disabled |
+| FastBreak / FastUse / NoJumpDelay | Mine, place, hold jump | No pause between blocks or jumps; no errors |
+| EntityCap | 26 chickens in one spot | Module list shows "N hidden"; only 16 per section drawn |
+| Inventory HUD | HUD editor, right-click Inventory | Main inventory with counts at the top center |
+
+Results in the build environment: all of the above worked. FastBreak, FastUse and NoJumpDelay
+were smoke-tested only (no timing measurement).
 
 ### Player, world and misc (1.1)
 

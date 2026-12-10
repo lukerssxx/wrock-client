@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "1.2 · Movement",
+      "entries": [
+        "+ Flight, Speed, NoFall, Step, Jesus, Spider",
+        "+ SafeWalk, Parkour, NoJumpDelay, AutoWalk",
+        "+ FastUse and FastBreak",
+        "+ EntityCap: more FPS near mob farms and item piles",
+        "+ Inventory HUD element",
+        "+ New Movement panel content in the ClickGUI"
+      ]
+    },
+    {
       "version": "1.1 · Utility",
       "entries": [
         "+ AutoTool, AutoEat, AutoReplenish, AntiAFK",

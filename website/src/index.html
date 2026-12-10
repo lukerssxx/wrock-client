@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Wrock Client: a fast, good-looking Fabric utility client for Minecraft 1.21.11. ESP, LightESP, BaseFinder, a polished HUD and performance tools. Open source, MIT.">
+<meta name="description" content="Wrock Client: a fast, good-looking Fabric utility client for Minecraft 1.21.11. ESP, LightESP, BaseFinder, movement modules, a polished HUD and performance tools. Open source, MIT.">
 <meta name="theme-color" content="#0d0b12">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wrock Client">
-<meta property="og:description" content="Wrock Client: a fast, good-looking Fabric utility client for Minecraft 1.21.11. ESP, LightESP, BaseFinder, a polished HUD and performance tools. Open source, MIT.">
+<meta property="og:description" content="Wrock Client: a fast, good-looking Fabric utility client for Minecraft 1.21.11. ESP, LightESP, BaseFinder, movement modules, a polished HUD and performance tools. Open source, MIT.">
 <meta property="og:url" content="https://wrock-client.pages.dev/">
 <meta property="og:image" content="https://wrock-client.pages.dev/img/menu.jpg">
 <meta property="og:image:width" content="1280">
@@ -311,7 +311,7 @@ body { margin: 0; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow">Fabric client · Minecraft 1.21.11 · New in 1.1: 11 utility modules</span>
+        <span class="eyebrow">Fabric client · Minecraft 1.21.11 · New in 1.2: 13 modules</span>
         <h1 class="wordmark" aria-label="Wrock"><span>W</span><span>R</span><span>O</span><span>C</span><span>K</span></h1>
         <p class="hero-tag">A fast, good-looking utility client for <em>your own worlds and servers</em>. ESP, base finding, a polished HUD, and real performance tools.</p>
         <div class="hero-actions">
@@ -336,9 +336,9 @@ body { margin: 0; }
 
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><span class="num" data-count="41">41</span><span class="lbl">modules</span></div>
-      <div class="stat"><span class="num" data-count="13">13</span><span class="lbl">HUD elements</span></div>
-      <div class="stat"><span class="num" data-count="229">229</span><span class="lbl">unit tests</span></div>
+      <div class="stat"><span class="num" data-count="54">54</span><span class="lbl">modules</span></div>
+      <div class="stat"><span class="num" data-count="14">14</span><span class="lbl">HUD elements</span></div>
+      <div class="stat"><span class="num" data-count="252">252</span><span class="lbl">unit tests</span></div>
       <div class="stat"><span class="num">&lt;4%</span><span class="lbl">of frame time, 20 modules on</span></div>
     </div>
   </div>
@@ -354,7 +354,7 @@ body { margin: 0; }
         <div class="feature">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="10" rx="2"/></svg></span>
           <h3>ClickGUI and HUD</h3>
-          <p>Draggable panels with fuzzy search and a theme editor. Thirteen HUD elements you can move, scale and configure live.</p>
+          <p>Draggable panels with fuzzy search and a theme editor. Fourteen HUD elements you can move, scale and configure live.</p>
           <span class="cmd">Right Shift · .t hudeditor</span>
         </div>
         <div class="feature">
@@ -413,7 +413,7 @@ body { margin: 0; }
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Modules</span>
-        <h2>Forty-one modules, each with its own settings</h2>
+        <h2>Fifty-four modules, each with its own settings</h2>
         <p class="lede">Every module has its own keybind, a toggle notification and a profiler entry. Ones marked <span style="color: var(--warn)">gated</span> only run where the safety gate allows.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter modules by category"></div>
@@ -445,7 +445,7 @@ body { margin: 0; }
         <h2>Up and running in three steps</h2>
       </div>
       <div class="steps reveal">
-        <div class="step"><h3>Download</h3><p>On the GitHub page, open <b>Releases</b> and get <code>wrock-client-1.1.jar</code>, or the full <code>wrock-pack.mrpack</code> for the Modrinth App or Prism Launcher.</p></div>
+        <div class="step"><h3>Download</h3><p>On the GitHub page, open <b>Releases</b> and get <code>wrock-client-1.2.jar</code>, or the full <code>wrock-pack.mrpack</code> for the Modrinth App or Prism Launcher.</p></div>
         <div class="step"><h3>Add it to Fabric</h3><p>Put the jar and Fabric API in your <code>mods</code> folder. You need Minecraft 1.21.11, Fabric Loader 0.20.1 or newer, and Java 21.</p></div>
         <div class="step"><h3>Open the GUI</h3><p>Join a singleplayer world and press <span class="key">Right Shift</span>. Or type <code>.help</code> in chat for every command.</p></div>
       </div>
@@ -470,7 +470,7 @@ body { margin: 0; }
 
 <footer>
   <div class="wrap">
-    <span>Wrock Client 1.1 · MIT License · Inter typeface under the SIL OFL</span>
+    <span>Wrock Client 1.2 · MIT License · Inter typeface under the SIL OFL</span>
     <span>Not affiliated with Mojang or Microsoft · <a href="https://github.com/lukerssxx/wrock-client" target="_blank" rel="noopener">github.com/lukerssxx/wrock-client</a></span>
   </div>
 </footer>
@@ -537,6 +537,9 @@ body { margin: 0; }
     { src: 'img/shaders.jpg', t: 'With Iris shaders', d: 'Overlays keep working with a shader pack on.', alt: 'ESP and tracers rendering with the Complementary shader pack' },
     { src: 'img/trajectories.jpg', t: 'Trajectories', d: 'Where an arrow will land, drawn from your hand.', alt: 'A bow trajectory arc ending at a landing marker on a wall' },
     { src: 'img/holeesp.jpg', t: 'HoleESP', d: 'Blast-proof holes outlined from any angle.', alt: 'Green and yellow outlines over bedrock and obsidian holes' },
+    { src: 'img/spider.jpg', t: 'Spider', d: 'Walk into a wall and climb it.', alt: 'Pressed against a stone wall partway up it, the coordinates showing Y 111' },
+    { src: 'img/jesus.jpg', t: 'Jesus', d: 'Run across open water.', alt: 'Standing on the surface of an ocean with the shore in the distance' },
+    { src: 'img/entitycap.jpg', t: 'EntityCap', d: 'Crowded spots drawn with fewer entities, for more FPS.', alt: 'A pile of chickens drawn as a few, with the module list showing 8 hidden' },
     { src: 'img/break.jpg', t: 'BreakIndicators', d: 'A fill rises up the block as it breaks.', alt: 'An obsidian block half covered by a rising purple fill while being mined' },
     { src: 'img/chat.jpg', t: 'BetterChat', d: 'Timestamps, and repeats folded into one line.', alt: 'Chat with timestamps and a repeated line shown once with (x3)' },
     { src: 'img/profiler.jpg', t: 'Profiler', d: 'Time per module hook and Wrock\'s share of each frame.', alt: 'The profiler screen listing module timings' },
@@ -612,16 +615,29 @@ body { margin: 0; }
     ['BlockSelection', 'Render', 0, 'Colored outline that follows the block\'s real shape.'],
     ['BreakIndicators', 'Render', 0, 'Break progress on blocks being mined, green to red.'],
     ['Sprint', 'Movement', 1, 'Sprints whenever vanilla allows it.'],
+    ['Flight', 'Movement', 1, 'Fly in survival: WASD, jump to rise, sneak to sink.'],
+    ['Speed', 'Movement', 1, 'Walk and run faster.'],
+    ['NoFall', 'Movement', 1, 'No fall damage.'],
+    ['Step', 'Movement', 1, 'Walk up full blocks without jumping.'],
+    ['Jesus', 'Movement', 1, 'Walk on water; sneak to dive.'],
+    ['Spider', 'Movement', 1, 'Climb walls by walking into them.'],
+    ['SafeWalk', 'Movement', 1, 'Never walk off block edges.'],
+    ['Parkour', 'Movement', 1, 'Jumps for you at the edge of a block.'],
+    ['NoJumpDelay', 'Movement', 1, 'No wait between jumps.'],
+    ['AutoWalk', 'Movement', 0, 'Keeps walking forward.'],
     ['AutoTool', 'Player', 1, 'Switches to the best hotbar tool for the block you mine.'],
     ['AutoEat', 'Player', 1, 'Eats from your hotbar when you get hungry.'],
     ['AutoReplenish', 'Player', 1, 'Refills hotbar stacks from your inventory.'],
     ['AntiAFK', 'Player', 1, 'Moves now and then so you aren\'t marked idle.'],
     ['AutoRespawn', 'Player', 0, 'Respawns for you (never in hardcore).'],
     ['DeathWaypoint', 'Player', 0, 'Saves a waypoint where you died.'],
+    ['FastUse', 'Player', 1, 'Shorter wait between right-clicks.'],
+    ['FastBreak', 'Player', 1, 'No pause between breaking blocks.'],
     ['AutoFish', 'World', 1, 'Reels in on a bite and casts again.'],
     ['AutoReconnect', 'Misc', 0, 'Reconnects after a disconnect, with a countdown.'],
     ['BetterChat', 'Misc', 0, 'Timestamps and anti-spam for chat.'],
     ['Performance', 'Performance', 0, 'Quality, Balanced and Max FPS presets.'],
+    ['EntityCap', 'Performance', 0, 'Fewer entities drawn at mob farms and item piles.'],
     ['ClickGUI', 'Client', 0, 'The module GUI on Right Shift.'],
     ['HUD', 'Client', 0, 'Watermark, module list, minimap, radar and more.'],
     ['HUDEditor', 'Client', 0, 'Drag, scale and configure HUD elements.'],
@@ -636,7 +652,7 @@ body { margin: 0; }
     grid.appendChild(el);
     return el;
   });
-  const cats = ['All', 'Render', 'Player', 'World', 'Misc', 'Movement', 'Performance', 'Client'];
+  const cats = ['All', 'Render', 'Movement', 'Player', 'World', 'Misc', 'Performance', 'Client'];
   const filters = document.getElementById('filters');
   let current = 'All';
   cats.forEach((c) => {

@@ -20,7 +20,7 @@ import wrock.render.Projection;
  * boolean)} (verified in 1.21.11), HEAD.
  * Why: captures the exact matrices and partial tick the world is drawn with, so 2D overlays
  * project onto the 3D scene precisely (view bobbing included) and culling matches vanilla's.
- * Read-only: nothing is modified.
+ * Also starts EntityCap's per-frame counters (this runs before entities are collected).
  */
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin {
@@ -28,6 +28,12 @@ public abstract class LevelRendererMixin {
     private void wrock$captureMatrices(GraphicsResourceAllocator allocator, DeltaTracker delta, boolean outline, Camera camera,
                                        Matrix4f viewRotation, Matrix4f projection, Matrix4f cullProjection,
                                        GpuBufferSlice fog, Vector4f fogColor, boolean sky, CallbackInfo ci) {
+        if (WrockClient.isReady()) {
+            wrock.module.perf.EntityCap cap = WrockClient.get().modules().get(wrock.module.perf.EntityCap.class);
+            if (cap.isEnabled()) {
+                cap.beginFrame();
+            }
+        }
         var pos = camera.position();
         Projection.capture(viewRotation, projection, cullProjection, pos.x, pos.y, pos.z,
                 delta.getGameTimeDeltaPartialTick(false));

@@ -25,7 +25,7 @@ worlds and servers you own.
 
 **Requirements:** Minecraft 1.21.11, Fabric Loader 0.20.1+, Fabric API, Java 21.
 
-- **Jar only:** download `wrock-client-1.1.jar` from [Releases](https://github.com/lukerssxx/wrock-client/releases) and put it with Fabric API in your `mods` folder.
+- **Jar only:** download `wrock-client-1.2.jar` from [Releases](https://github.com/lukerssxx/wrock-client/releases) and put it with Fabric API in your `mods` folder.
 - **Full pack:** import `wrock-pack.mrpack` into the Modrinth App, Prism Launcher or ATLauncher.
   It adds Wrock plus Sodium, Lithium, Iris, FerriteCore, Entity Culling, ImmediatelyFast, Dynamic
   FPS, Mod Menu and more (optional mods can be unticked). See [docs/MODPACK.md](docs/MODPACK.md).
@@ -87,6 +87,16 @@ python3 tools/resolve_mods.py [--verify]   # builds the modpack into build/modpa
 | Module | Cheat | What it does |
 |---|---|---|
 | Sprint | yes | Sprints whenever vanilla allows it. |
+| AutoWalk | no | Keeps walking forward until you turn it off. |
+| Flight | yes | Fly in survival: WASD to move, jump to rise, sneak to sink, hover when nothing is pressed. |
+| Speed | yes | Walk and run faster (multiplier, optionally in the air too). |
+| NoFall | yes | No fall damage. |
+| Step | yes | Walk up full blocks (or higher) without jumping. |
+| Jesus | yes | Walk on water (and lava, optionally); sneak to dive. |
+| Spider | yes | Climb walls by walking into them. |
+| SafeWalk | yes | Never walk off block edges, without sneaking. |
+| Parkour | yes | Jumps for you at the very edge of a block. |
+| NoJumpDelay | yes | No wait between jumps while holding jump. |
 
 ### Player
 
@@ -98,6 +108,8 @@ python3 tools/resolve_mods.py [--verify]   # builds the modpack into build/modpa
 | AntiAFK | yes | Jumps, turns or swings now and then so you aren't marked idle. |
 | AutoRespawn | no | Respawns for you when you die (never in hardcore). |
 | DeathWaypoint | no | Saves a "Death" waypoint and posts your coordinates when you die. |
+| FastUse | yes | Shorter wait between right-clicks (placing blocks, throwing items). |
+| FastBreak | yes | No pause between breaking one block and starting the next. |
 
 ### World
 
@@ -117,13 +129,14 @@ python3 tools/resolve_mods.py [--verify]   # builds the modpack into build/modpa
 | Module | Cheat | What it does |
 |---|---|---|
 | Performance | no | Quality, Balanced and Max FPS presets for view distances, particles, clouds, shadows, blur and Wrock's ESP caps. Everything is restored when you turn it off. |
+| EntityCap | no | Draws at most N entities of one type per chunk section (mob farms, item piles, XP), skipping the rest. Players and named mobs are never hidden. |
 
 ### Client
 
 | Module | What it does |
 |---|---|
 | ClickGUI | The module GUI (Right Shift). |
-| HUD | Watermark, FPS/ping/TPS, coordinates, module list, armor, potions, keybinds, notifications, minimap, radar, target info, combo counter, damage numbers. |
+| HUD | Watermark, FPS/ping/TPS, coordinates, module list, armor, inventory, potions, keybinds, notifications, minimap, radar, target info, combo counter, damage numbers. |
 | HUDEditor | Layout editor for the HUD. |
 | MainMenu | Wrock's title screen with a changelog and a companion-mods screen. |
 | Notifications | Animated toasts for toggles and warnings. |
@@ -139,8 +152,10 @@ the test procedure: [docs/TESTING.md](docs/TESTING.md).
 - **Combat modules** (spec Stage 5: KillAura, AimAssist, AutoCrystal and the rest, plus practice
   mode) are **not implemented**. Their groundwork (aim math, camera smoothing, explosion-damage
   math, with unit tests) is in `wrock.core.combat` but no module uses it.
-- **Movement modules** beyond Sprint are **not implemented**. Version 1.1 added the first player,
-  world and misc modules (above); more may follow.
+- **No anticheat bypasses.** Movement modules are built for your own worlds (where the safety gate
+  lets them run) and make no attempt to hide from server anticheats.
+- **NoFall** can still chip a little health on extremely long drops at full terminal speed.
+- **Step** was tested at 1 block; higher settings weren't tested in game.
 - **AutoReconnect** has unit tests but wasn't tested against a live server.
 - **Xray** doesn't work with Sodium (it refuses to enable and says why).
 - **Chams** can't give friends a different color; **Skeleton** is an approximation of each pose.

@@ -209,6 +209,7 @@ public final class WrockClient implements ClientModInitializer, ModuleContext {
         hud.register(new wrock.ui.hud.elements.InfoElement());
         hud.register(new wrock.ui.hud.elements.CoordinatesElement());
         hud.register(new wrock.ui.hud.elements.ArmorElement());
+        hud.register(new wrock.ui.hud.elements.InventoryElement());
         hud.register(new wrock.ui.hud.elements.PotionsElement());
         hud.register(new wrock.ui.hud.elements.KeybindsElement());
         hud.register(new wrock.ui.hud.elements.NotificationsElement());
